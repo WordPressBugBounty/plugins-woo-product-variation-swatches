@@ -737,23 +737,6 @@ class Functions {
 		return esc_url( trailingslashit( home_url( add_query_arg( $args, $wp->request ) ) ) );
 	}
 
-
-	public static function get_current_actual_url() {
-
-		if ( isset( $_SERVER['SERVER_NAME'] ) && isset( $_SERVER['SERVER_PORT'] ) ) {
-			$current_url  = ( isset( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] == 'on' ) ? 'https://' : 'http://';
-			$current_url .= $_SERVER['SERVER_NAME'];
-			if ( $_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443' ) {
-				$current_url .= ':' . $_SERVER['SERVER_PORT'];
-			}
-			$current_url .= $_SERVER['REQUEST_URI'];
-
-			return $current_url;
-		} else {
-			return admin_url( 'admin.php?page=wc-settings&tab=rtwpvs&section=tools' );
-		}
-	}
-
 	/**
 	 * @param $count
 	 *

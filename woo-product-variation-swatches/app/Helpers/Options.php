@@ -1233,12 +1233,14 @@ class Options {
 							'title' => esc_html__( 'Performance', 'woo-product-variation-swatches' ),
 							'desc'  => __( 'Improve your site performance.', 'woo-product-variation-swatches' ) . sprintf(
 								__( 'You can remove all cache from here. <a href="%s">Clear all cache</a>', 'woo-product-variation-swatches' ),
-								add_query_arg(
-									[
-										'_wpnonce' => wp_create_nonce( 'rtwpvs_clear_all_cache' ),
-										'rtwpvs_clear_all_transient' => '',
-									],
-									Functions::get_current_actual_url()
+								esc_url(
+									add_query_arg(
+										[
+											'_wpnonce' => wp_create_nonce( 'rtwpvs_clear_all_cache' ),
+											'rtwpvs_clear_all_transient' => '',
+										],
+										admin_url( 'admin.php?page=' . \Rtwpvs\Controllers\SettingsAPI::PAGE_SLUG )
+									)
 								)
 							),
 						],

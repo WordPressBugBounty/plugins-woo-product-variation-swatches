@@ -165,7 +165,11 @@ class Hooks {
 	}
 
 	static function delete_transient_at_force() {
-		if ( isset( $_GET['rtwpvs_clear_all_transient'] ) && isset( $_REQUEST['_wpnonce'] ) && is_admin() && wp_verify_nonce( $_REQUEST['_wpnonce'], 'rtwpvs_clear_all_cache' ) ) {
+		if ( ! isset( $_GET['rtwpvs_clear_all_transient'], $_REQUEST['_wpnonce'] ) || ! is_admin() || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+		$nonce = sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) );
+		if ( wp_verify_nonce( $nonce, 'rtwpvs_clear_all_cache' ) ) {
 			$archive_transient_name = "_transient_" . rtwpvs()->get_transient_name( "archive_%", 'attribute-html' );
 			$product_transient_name = "_transient_" . rtwpvs()->get_transient_name( "%", 'attribute-html' );
 			global $wpdb;

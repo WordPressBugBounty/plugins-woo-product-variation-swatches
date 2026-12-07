@@ -296,7 +296,7 @@ class SettingsAPI {
 		}
 
 		return [
-			'sections'   => array_values( $this->sections ),
+			'sections'   => $this->sanitize_react_sections( array_values( $this->sections ) ),
 			'values'     => $values,
 			'isPro'      => $is_pro,
 			'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
@@ -328,6 +328,128 @@ class SettingsAPI {
 				'proAlertMessage' => esc_html__( 'Sorry! this is a pro field. To use this field, you need to use pro plugin.', 'woo-product-variation-swatches' ),
 			],
 		];
+	}
+
+	/**
+	 * Restrict the HTML of every schema string the React app renders through
+	 * `dangerouslySetInnerHTML` (section/field descriptions, field titles,
+	 * radio labels and feature blocks), including strings added by
+	 * third-party `rtwpvs_*_setting_fields` filters.
+	 *
+	 * @param array $sections Settings sections.
+	 *
+	 * @return array
+	 */
+	public function sanitize_react_sections( $sections ) {
+		foreach ( $sections as $key => $section ) {
+			if ( ! is_array( $section ) ) {
+				continue;
+			}
+			if ( isset( $section['desc'] ) && is_string( $section['desc'] ) ) {
+				$section['desc'] = self::kses_text( $section['desc'] );
+			}
+			if ( isset( $section['fields'] ) && is_array( $section['fields'] ) ) {
+				$section['fields'] = $this->sanitize_react_fields( $section['fields'] );
+			}
+			$sections[ $key ] = $section;
+		}
+
+		return $sections;
+	}
+
+	/**
+	 * Sanitize the HTML-rendered strings of a field list (recursing into
+	 * nested sub-field schemas).
+	 *
+	 * @param array $fields Field definitions.
+	 *
+	 * @return array
+	 */
+	private function sanitize_react_fields( $fields ) {
+		foreach ( $fields as $key => $field ) {
+			if ( ! is_array( $field ) ) {
+				continue;
+			}
+			foreach ( [ 'title', 'desc' ] as $prop ) {
+				if ( isset( $field[ $prop ] ) && is_string( $field[ $prop ] ) ) {
+					$field[ $prop ] = self::kses_text( $field[ $prop ] );
+				}
+			}
+			if ( isset( $field['html'] ) && is_string( $field['html'] ) ) {
+				$field['html'] = wp_kses( $field['html'], self::feature_allowed_html() );
+			}
+			if ( isset( $field['type'], $field['options'] ) && 'radio' === $field['type'] && is_array( $field['options'] ) ) {
+				foreach ( $field['options'] as $value => $label ) {
+					if ( is_string( $label ) ) {
+						$field['options'][ $value ] = self::kses_text( $label );
+					}
+				}
+			}
+			if ( isset( $field['fields'] ) && is_array( $field['fields'] ) ) {
+				$field['fields'] = $this->sanitize_react_fields( $field['fields'] );
+			}
+			$fields[ $key ] = $field;
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * Sanitize a title/description/label against the inline allowlist.
+	 *
+	 * @param string $text Schema string.
+	 *
+	 * @return string
+	 */
+	public static function kses_text( $text ) {
+		return wp_kses( $text, self::text_allowed_html() );
+	}
+
+	/**
+	 * Inline markup allowed in settings titles, descriptions and labels.
+	 *
+	 * @return array
+	 */
+	public static function text_allowed_html() {
+		return [
+			'a'      => [
+				'href'   => true,
+				'target' => true,
+				'rel'    => true,
+				'class'  => true,
+			],
+			'strong' => [],
+			'em'     => [],
+			'br'     => [],
+			'code'   => [],
+			'span'   => [
+				'class' => true,
+				'style' => true,
+			],
+		];
+	}
+
+	/**
+	 * Markup allowed in `feature` blocks (related plugins/themes showcase).
+	 *
+	 * @return array
+	 */
+	public static function feature_allowed_html() {
+		return array_merge(
+			self::text_allowed_html(),
+			[
+				'div' => [ 'class' => true ],
+				'h3'  => [ 'class' => true ],
+				'p'   => [ 'class' => true ],
+				'img' => [
+					'src'    => true,
+					'alt'    => true,
+					'class'  => true,
+					'width'  => true,
+					'height' => true,
+				],
+			]
+		);
 	}
 
 	/**

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Variation Swatches for WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Variation Swatches for WooCommerce 2.5.3\n"
+"Project-Id-Version: Variation Swatches for WooCommerce 2.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-product-variation-swatches\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-15T07:18:51+00:00\n"
+"POT-Creation-Date: 2026-12-06T06:31:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woo-product-variation-swatches\n"
@@ -106,55 +106,55 @@ msgstr ""
 msgid "Skip & Deactivate"
 msgstr ""
 
-#: app/Controllers/Hooks.php:539
+#: app/Controllers/Hooks.php:543
 msgid "Select terms"
 msgstr ""
 
-#: app/Controllers/Hooks.php:552
+#: app/Controllers/Hooks.php:556
 msgid "Select all"
 msgstr ""
 
-#: app/Controllers/Hooks.php:553
+#: app/Controllers/Hooks.php:557
 msgid "Select none"
 msgstr ""
 
-#: app/Controllers/Hooks.php:562
+#: app/Controllers/Hooks.php:566
 #, php-format
 msgid "Add new %s"
 msgstr ""
 
-#: app/Controllers/Hooks.php:562
-#: app/Controllers/Hooks.php:564
+#: app/Controllers/Hooks.php:566
+#: app/Controllers/Hooks.php:568
 msgid "Add new"
 msgstr ""
 
-#: app/Controllers/Hooks.php:604
+#: app/Controllers/Hooks.php:608
 msgid "Swatch groups (per-product override)"
 msgstr ""
 
-#: app/Controllers/Hooks.php:610
+#: app/Controllers/Hooks.php:614
 msgid "Select terms and update the product to assign per-product groups. Terms use their global group by default."
 msgstr ""
 
-#: app/Controllers/Hooks.php:625
+#: app/Controllers/Hooks.php:629
 msgid "None"
 msgstr ""
 
 #. translators: %s: global group name.
-#: app/Controllers/Hooks.php:637
+#: app/Controllers/Hooks.php:641
 #, php-format
 msgid "Use global group (%s)"
 msgstr ""
 
-#: app/Controllers/Hooks.php:656
+#: app/Controllers/Hooks.php:660
 msgid "Overrides apply to this product only and are saved when you update the product."
 msgstr ""
 
-#: app/Controllers/Hooks.php:690
+#: app/Controllers/Hooks.php:694
 msgid "View cart"
 msgstr ""
 
-#: app/Controllers/Hooks.php:691
+#: app/Controllers/Hooks.php:695
 #: app/Controllers/ThemeSupport.php:52
 #: app/Controllers/ThemeSupport.php:72
 #: app/Controllers/ThemeSupport.php:85
@@ -163,7 +163,7 @@ msgstr ""
 msgid "Add to cart"
 msgstr ""
 
-#: app/Controllers/Hooks.php:692
+#: app/Controllers/Hooks.php:696
 #: app/Controllers/ThemeSupport.php:48
 #: app/Controllers/ThemeSupport.php:68
 #: app/Controllers/ThemeSupport.php:81
@@ -437,7 +437,7 @@ msgstr ""
 
 #. translators: %s: field label.
 #: app/Controllers/SettingsAPI.php:319
-#: app/Controllers/SettingsAPI.php:461
+#: app/Controllers/SettingsAPI.php:583
 #, php-format
 msgid "%s is required."
 msgstr ""
@@ -468,54 +468,54 @@ msgid "Cancel"
 msgstr ""
 
 #: app/Controllers/SettingsAPI.php:327
-#: app/Controllers/SettingsAPI.php:955
+#: app/Controllers/SettingsAPI.php:1077
 msgid "Pro field alert!"
 msgstr ""
 
 #: app/Controllers/SettingsAPI.php:328
-#: app/Controllers/SettingsAPI.php:956
+#: app/Controllers/SettingsAPI.php:1078
 msgid "Sorry! this is a pro field. To use this field, you need to use pro plugin."
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:360
-#: app/Controllers/SettingsAPI.php:475
+#: app/Controllers/SettingsAPI.php:482
+#: app/Controllers/SettingsAPI.php:597
 msgid "Permission denied."
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:365
-#: app/Controllers/SettingsAPI.php:480
+#: app/Controllers/SettingsAPI.php:487
+#: app/Controllers/SettingsAPI.php:602
 msgid "Invalid or expired request. Please reload the page."
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:370
+#: app/Controllers/SettingsAPI.php:492
 msgid "Invalid payload."
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:419
+#: app/Controllers/SettingsAPI.php:541
 msgid "Settings saved."
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:490
+#: app/Controllers/SettingsAPI.php:612
 msgid "Cache cleared."
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:594
+#: app/Controllers/SettingsAPI.php:716
 msgid "[Pro]"
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:594
+#: app/Controllers/SettingsAPI.php:716
 msgid "This is premium field"
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:748
+#: app/Controllers/SettingsAPI.php:870
 msgid "Deactivate License"
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:748
+#: app/Controllers/SettingsAPI.php:870
 msgid "Activate License"
 msgstr ""
 
-#: app/Controllers/SettingsAPI.php:957
+#: app/Controllers/SettingsAPI.php:1079
 msgid "Upgrade to pro"
 msgstr ""
 
@@ -543,8 +543,8 @@ msgstr ""
 msgid "Buy"
 msgstr ""
 
-#: app/Helpers/Functions.php:776
-#: app/Helpers/Functions.php:785
+#: app/Helpers/Functions.php:759
+#: app/Helpers/Functions.php:768
 msgid "More"
 msgstr ""
 
@@ -587,7 +587,7 @@ msgid "Text"
 msgstr ""
 
 #: app/Helpers/Options.php:143
-#: app/Helpers/Options.php:1441
+#: app/Helpers/Options.php:1443
 msgid "No"
 msgstr ""
 
@@ -1512,103 +1512,103 @@ msgstr ""
 msgid "You can remove all cache from here. <a href=\"%s\">Clear all cache</a>"
 msgstr ""
 
-#: app/Helpers/Options.php:1248
+#: app/Helpers/Options.php:1250
 msgid "Load Swatch Files Only Where Needed"
 msgstr ""
 
-#: app/Helpers/Options.php:1249
+#: app/Helpers/Options.php:1251
 msgid "When enabled, swatch CSS & JS load only on <strong>product</strong>, <strong>shop</strong>, <strong>category</strong>, <strong>cart</strong> pages and any page that shows swatches (e.g. home page product grids). Improves page speed. When disabled, they load on every page."
 msgstr ""
 
-#: app/Helpers/Options.php:1255
+#: app/Helpers/Options.php:1257
 msgid "Defer Load JS"
 msgstr ""
 
-#: app/Helpers/Options.php:1256
+#: app/Helpers/Options.php:1258
 msgid "Defer Load JS for PageSpeed Score"
 msgstr ""
 
-#: app/Helpers/Options.php:1262
+#: app/Helpers/Options.php:1264
 msgid "Use Cache"
 msgstr ""
 
-#: app/Helpers/Options.php:1263
+#: app/Helpers/Options.php:1265
 msgid "Use Transient Cache for PageSpeed Score"
 msgstr ""
 
-#: app/Helpers/Options.php:1271
+#: app/Helpers/Options.php:1273
 msgid "Our Plugins & Themes"
 msgstr ""
 
-#: app/Helpers/Options.php:1272
+#: app/Helpers/Options.php:1274
 msgid "Explore our other WooCommerce plugins and WordPress themes."
 msgstr ""
 
-#: app/Helpers/Options.php:1279
+#: app/Helpers/Options.php:1281
 msgid "Our Plugins"
 msgstr ""
 
-#: app/Helpers/Options.php:1280
+#: app/Helpers/Options.php:1282
 msgid "Premium WooCommerce plugins from RadiusTheme."
 msgstr ""
 
-#: app/Helpers/Options.php:1282
-#: app/Helpers/Options.php:1337
+#: app/Helpers/Options.php:1284
+#: app/Helpers/Options.php:1339
 msgid "View All"
 msgstr ""
 
-#: app/Helpers/Options.php:1321
+#: app/Helpers/Options.php:1323
 msgid "Free"
 msgstr ""
 
-#: app/Helpers/Options.php:1334
+#: app/Helpers/Options.php:1336
 msgid "Our Themes"
 msgstr ""
 
-#: app/Helpers/Options.php:1335
+#: app/Helpers/Options.php:1337
 msgid "Premium WordPress themes from RadiusTheme."
 msgstr ""
 
-#: app/Helpers/Options.php:1388
+#: app/Helpers/Options.php:1390
 msgid "License"
 msgstr ""
 
-#: app/Helpers/Options.php:1389
+#: app/Helpers/Options.php:1391
 msgid "Add your licence code here"
 msgstr ""
 
-#: app/Helpers/Options.php:1397
+#: app/Helpers/Options.php:1399
 msgid "Licence key"
 msgstr ""
 
-#: app/Helpers/Options.php:1398
+#: app/Helpers/Options.php:1400
 msgid "Enter your license key and save settings to activate Pro features and updates."
 msgstr ""
 
-#: app/Helpers/Options.php:1419
+#: app/Helpers/Options.php:1421
 msgid "After item title and price"
 msgstr ""
 
-#: app/Helpers/Options.php:1420
+#: app/Helpers/Options.php:1422
 msgid "Before item title and price"
 msgstr ""
 
-#: app/Helpers/Options.php:1421
+#: app/Helpers/Options.php:1423
 msgid "After select options button"
 msgstr ""
 
-#: app/Helpers/Options.php:1430
+#: app/Helpers/Options.php:1432
 msgid "Left"
 msgstr ""
 
-#: app/Helpers/Options.php:1431
+#: app/Helpers/Options.php:1433
 msgid "Right"
 msgstr ""
 
-#: app/Helpers/Options.php:1432
+#: app/Helpers/Options.php:1434
 msgid "Center"
 msgstr ""
 
-#: app/Helpers/Options.php:1442
+#: app/Helpers/Options.php:1444
 msgid "Yes"
 msgstr ""
